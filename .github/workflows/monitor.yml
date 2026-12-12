@@ -48,7 +48,7 @@ jobs:
         env:
           INITIALIZE_HISTORY: ${{ inputs.initialize_history }}
         run: |
-          status=$(curl -sSL --retry 3 --retry-delay 3 --max-time 30 -w '%{http_code}' "${SITE_URL}data.json?t=$(date +%s)" -o prev.json) || {
+          # status=$(curl -sSL --retry 3 --retry-delay 3 --max-time 30 -w '%{http_code}' "${SITE_URL}data.json?t=$(date +%s)" -o prev.json) || {
             echo '無法下載上一輪資料，停止更新以保護歷史紀錄。' >&2
             exit 1
           }
